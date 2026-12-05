@@ -6,7 +6,7 @@ import { lanOrigins } from "@/lib/dev-origins";
 import { env } from "@/lib/env";
 import { describeError } from "@/lib/log";
 
-// Shared by the app and the user:create script so both hash passwords and
+// Shared by the app and the user scripts so both hash passwords and
 // store accounts the same way.
 export function createAuth(plugins: BetterAuthPlugin[] = []) {
   const { BETTER_AUTH_SECRET, BETTER_AUTH_URL, NODE_ENV } = env();
@@ -22,6 +22,7 @@ export function createAuth(plugins: BetterAuthPlugin[] = []) {
       disableSignUp: true,
       minPasswordLength: 12,
       maxPasswordLength: 128,
+      revokeSessionsOnPasswordReset: true,
     },
     session: {
       expiresIn: 60 * 60 * 24 * 30,
